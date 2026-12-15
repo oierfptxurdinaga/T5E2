@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;     
+  justify-content: space-between; 
+  gap: 20px;
+  background-color: #000000;
+  padding: 14px 32px;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: #a3ff12;
+}
+
+.search-bar {
+  flex: 1;
+  max-width: 420px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-bar input:focus {
+  border-color: #a3ff12;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.points-badge {
+  background-color: #a3ff12;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.login-btn {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  border-color: #a3ff12;
+  color: #a3ff12;
+}
+
+.info-btn{
+    display: flex;
+    gap:20px;
+    padding: 20px;
+    color: black;
+}
+.info-descuento{
+  background-color: lightskyblue;
+  display: flex;
+}
+.tarjeta-descuento{
+   background-color:  #a3ff12;
+   display: flex;
+}
