@@ -1,0 +1,3 @@
+404 Not Found / Archivo no encontrado
+400 (invalid_request) The account was not created correctly / La cuenta no se a creado correctamente
+1336 The necessary file could not be created / El archivo necesario no se a podido crear
