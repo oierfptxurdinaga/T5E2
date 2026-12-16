@@ -1,5 +1,5 @@
 package LogIn;
-
+// curl ascii.live/rick
 import java.io.*;
 
 import java.nio.file.*;
@@ -15,9 +15,13 @@ public class Main_LogIn {
 // Los códigos de error existen en la vida real XD
     //private static final String ARCHIVO_DATOS = "datos.dat";
 	private static final String ARCHIVO_DATOS = obtenerRutaDatos();
-    private static final String ADMIN_USER = "NotchAdmin";
+    /*private static final String ADMIN_USER = "NotchAdmin";
     private static final String ADMIN_PASS = "AWSD";
-    private static final String ADMIN_CODE = "AWSD";
+    private static final String ADMIN_CODE = "AWSD";*/
+    private static final String ADMIN_USER = "a";
+    private static final String ADMIN_PASS = "a";
+    private static final String ADMIN_CODE = "a";
+
     
     
     private static String obtenerRutaDatos() {
@@ -108,10 +112,11 @@ public class Main_LogIn {
             String codigo = sc.nextLine().trim();
 
             if (codigo.equals(ADMIN_CODE)) {
-                LoggerUtil.guardarLog(ADMIN_USER, "Administrador");
                 AdminUserCMD.iniciar(sc);
+                
             } else {
                 System.out.println("[!] Egiaztapen-kode okerra.");
+                LoggerUtil.guardarAlertaAdmin();
             }
             return;
         }
@@ -167,7 +172,7 @@ public class Main_LogIn {
             return;
         }
 
-        if (usuario.equalsIgnoreCase(ADMIN_USER) || usuarioExiste(usuario)) {
+        if (usuario.equals(ADMIN_USER) || usuarioExiste(usuario)) {
             System.out.println("[!] Erabiltzaile-izen hori dagoeneko existitzen da. Aukeratu beste bat, mesedez.");
             return;
         }

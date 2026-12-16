@@ -62,7 +62,6 @@ public class NormalUserCMD {
                 	break;
                 case "0":
                     opcion = 0;
-                    System.out.println("Programa Ixten hari da...");
                     break;
                 default:
                     System.out.println("[!] Aukera Txarra. Saiatu Berriro.");
