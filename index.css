@@ -6,6 +6,15 @@
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background-color: #050505;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(46, 231, 255, 0.24), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(163, 255, 18, 0.24), transparent 45%),
+    linear-gradient(rgba(46, 231, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 255, 18, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-attachment: fixed;
 }
 
 .header {
@@ -81,17 +90,480 @@ body {
   color: #a3ff12;
 }
 
-.info-btn{
-    display: flex;
-    gap:20px;
-    padding: 20px;
-    color: black;
-}
-.info-descuento{
-  background-color: lightskyblue;
+.info-btn {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 32px;
 }
-.tarjeta-descuento{
-   background-color:  #a3ff12;
-   display: flex;
+
+.info-btn a {
+  color: #e5e5e5;
+  background-color: #141414;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border: 1px solid #2e2e2e;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+}
+
+.info-btn a:hover {
+  color: #000000;
+  background-color: #a3ff12;
+  border-color: #a3ff12;
+  box-shadow: 0 0 14px rgba(163, 255, 18, 0.45);
+  transform: translateY(-2px);
+}
+
+.info-descuento {
+  background: linear-gradient(to right, #2ee7ff, black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 32px;
+}
+
+.info-derecha {
+  background: radial-gradient(circle at center, rgba(46, 231, 255, 0.28), rgba(0, 0, 0, 0.85) 75%);
+  border: 1px solid rgba(46, 231, 255, 0.35);
+  border-radius: 14px;
+  padding: 24px 28px;
+  text-align: right;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.info-derecha .item-b {
+  color: #a3ff12;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.info-derecha .texto-info-descuento {
+  margin-bottom: 6px;
+}
+
+.item-b {
+  color: #a3ff12;
+}
+
+.texto-info-descuento{
+  color: white;
+}
+
+.btn-kontua {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  color: black;
+  background-color: #a3ff12;
+  font-size: 18px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.btn-kontua:hover{
+  background-color: white;
+}
+.titulo-tienda{
+  color: #ffffff;
+  text-align: center;
+
+  text-shadow:
+    0 0 7px rgba(163, 255, 18, 0.8),
+    0 0 18px rgba(163, 255, 18, 0.5),
+    0 0 35px rgba(46, 231, 255, 0.4);
+}
+
+.tarjeta-juegos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px 32px 48px;
+}
+
+
+.Tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 270px;
+  background: linear-gradient(180deg, #161616 0%, #0b0b0b 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(163, 255, 18, 0.35);
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Tarjeta:hover {
+  transform: translateY(-8px);
+  border-color: #a3ff12;
+  box-shadow: 0 14px 30px rgba(163, 255, 18, 0.22);
+}
+
+
+.img-tarjeta {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #1f1f1f;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.Tarjeta:hover .img-tarjeta {
+  transform: scale(1.06);
+}
+
+.cont-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  flex: 1;
+}
+
+
+.Etiqueta {
+  align-self: flex-start;
+  background-color: rgba(46, 231, 255, 0.14);
+  color: #2ee7ff;
+  border: 1px solid rgba(46, 231, 255, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+
+.cont-tarjeta > h3:first-of-type {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+
+.cont-tarjeta p {
+  font-size: 0.88rem;
+  color: #a0a0a0;
+  line-height: 1.4;
+}
+
+.Pegi,
+.pegi-3, .pegi-7, .pegi-12, .pegi-16, .pegi-18 {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+  margin-top: 2px;
+}
+
+.Pegi h3 {
+  font-size: 0.75rem;
+  color: inherit;
+  font-weight: 700;
+}
+
+
+.pegi-3, .pegi-7 {
+  background-color: rgba(102, 176, 50, 0.18);
+  border-color: #66b032;
+  color: #8ce051;
+}
+
+
+.pegi-12, .pegi-16 {
+  background-color: rgba(243, 156, 18, 0.18);
+  border-color: #f39c12;
+  color: #ffb340;
+}
+
+
+.pegi-18 {
+  background-color: rgba(231, 76, 60, 0.18);
+  border-color: #e74c3c;
+  color: #ff5c5c;
+}
+
+.cont-tarjeta > h3:last-of-type {
+  font-size: 1.45rem;
+  color: #2ee7ff;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+
+.btn-compra {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+  padding: 10px 16px;
+  color: #a3ff12;
+  background-color: #111111;
+  border: 1.5px solid #a3ff12;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-compra:hover {
+  color: #000000;
+  background-color: #a3ff12;
+  box-shadow:
+    0 0 12px #a3ff12,
+    0 0 28px rgba(163, 255, 18, 0.55);
+  transform: scale(1.02);
+}
+
+.Tarjeta.tarjeta-ps5 {
+  background: linear-gradient(180deg, #0d1d33 0%, #070b12 100%);
+  border-color: rgba(0, 162, 255, 0.45);
+}
+
+.Tarjeta.tarjeta-ps5:hover {
+  border-color: #00a2ff;
+  box-shadow: 0 14px 30px rgba(0, 162, 255, 0.32);
+}
+
+.tarjeta-ps5 .Etiqueta {
+  background-color: rgba(0, 162, 255, 0.16);
+  color: #4dc3ff;
+  border-color: rgba(0, 162, 255, 0.45);
+}
+
+.tarjeta-ps5 .cont-tarjeta > h3:last-of-type {
+  color: #4dc3ff;
+}
+
+.tarjeta-ps5 .btn-compra {
+  color: #4dc3ff;
+  border-color: #00a2ff;
+}
+
+.tarjeta-ps5 .btn-compra:hover {
+  color: #ffffff;
+  background-color: #0070d1;
+  box-shadow: 0 0 14px #00a2ff, 0 0 28px rgba(0, 162, 255, 0.55);
+}
+
+.Tarjeta.tarjeta-xbox {
+  background: linear-gradient(180deg, #0d2412 0%, #070d08 100%);
+  border-color: rgba(46, 204, 113, 0.45);
+}
+
+.Tarjeta.tarjeta-xbox:hover {
+  border-color: #2ecc71;
+  box-shadow: 0 14px 30px rgba(46, 204, 113, 0.3);
+}
+
+.tarjeta-xbox .Etiqueta {
+  background-color: rgba(46, 204, 113, 0.16);
+  color: #4ce88b;
+  border-color: rgba(46, 204, 113, 0.45);
+}
+
+.tarjeta-xbox .cont-tarjeta > h3:last-of-type {
+  color: #4ce88b;
+}
+
+.tarjeta-xbox .btn-compra {
+  color: #4ce88b;
+  border-color: #2ecc71;
+}
+
+.tarjeta-xbox .btn-compra:hover {
+  color: #000000;
+  background-color: #2ecc71;
+  box-shadow: 0 0 14px #2ecc71, 0 0 28px rgba(46, 204, 113, 0.55);
+}
+
+.Tarjeta.tarjeta-nintendo {
+  background: linear-gradient(180deg, #290b0e 0%, #0f0708 100%);
+  border-color: rgba(255, 42, 60, 0.45);
+}
+
+.Tarjeta.tarjeta-nintendo:hover {
+  border-color: #ff2a3c;
+  box-shadow: 0 14px 30px rgba(230, 0, 18, 0.35);
+}
+
+.tarjeta-nintendo .Etiqueta {
+  background-color: rgba(230, 0, 18, 0.18);
+  color: #ff6673;
+  border-color: rgba(255, 42, 60, 0.45);
+}
+
+.tarjeta-nintendo .cont-tarjeta > h3:last-of-type {
+  color: #ff6673;
+}
+
+.tarjeta-nintendo .btn-compra {
+  color: #ff6673;
+  border-color: #ff2a3c;
+}
+
+.tarjeta-nintendo .btn-compra:hover {
+  color: #ffffff;
+  background-color: #e60012;
+  box-shadow: 0 0 14px #ff2a3c, 0 0 28px rgba(230, 0, 18, 0.55);
+}
+/* ================= TEMA OSAGARRIAK (Morado RGB + Cian) ================= */
+.Tarjeta.tarjeta-osagarria {
+  position: relative;
+  background: linear-gradient(180deg, #1d102b 0%, #0b0812 100%);
+  border-color: rgba(196, 77, 255, 0.45);
+}
+
+.Tarjeta.tarjeta-osagarria:hover {
+  border-color: #c44dff;
+  box-shadow: 0 14px 30px rgba(196, 77, 255, 0.32);
+}
+
+/* Ajuste para fotos de mandos, volantes o Funkos con fondo recortado */
+.img-producto {
+  object-fit: contain;
+  padding: 16px;
+  background: radial-gradient(circle at center, rgba(196, 77, 255, 0.16), #120c1a 75%);
+}
+
+/* Insignia flotante superior derecha */
+.badge-osagarria {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #e09eff;
+  background-color: rgba(15, 8, 24, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(196, 77, 255, 0.5);
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+
+.tarjeta-osagarria .Etiqueta {
+  background-color: rgba(196, 77, 255, 0.16);
+  color: #d982ff;
+  border-color: rgba(196, 77, 255, 0.45);
+}
+
+.tarjeta-osagarria .cont-tarjeta > h3:last-of-type {
+  color: #2ee7ff;
+}
+
+.tarjeta-osagarria .btn-compra {
+  color: #d982ff;
+  border-color: #c44dff;
+}
+
+.tarjeta-osagarria .btn-compra:hover {
+  color: #ffffff;
+  background-color: #9d2be0;
+  box-shadow:
+    0 0 14px #c44dff,
+    0 0 28px rgba(196, 77, 255, 0.55);
+}
+/* ================= FOOTER ================= */
+.footer {
+  background-color: #000000;
+  border-top: 2px solid #a3ff12;
+  box-shadow: 0 -8px 25px rgba(163, 255, 18, 0.12);
+  padding: 40px 32px 20px;
+  color: #e5e5e5;
+  margin-top: 20px;
+}
+
+.footer-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-eslogan {
+  color: #888888;
+  font-size: 0.95rem;
+  margin-top: 6px;
+  margin-bottom: 18px;
+}
+
+.footer-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.98rem;
+}
+
+.footer-datos span {
+  color: #2ee7ff;
+  font-weight: 700;
+}
+
+.footer-datos a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-datos a:hover {
+  color: #a3ff12;
+}
+
+.footer-mapa {
+  width: 100%;
+  max-width: 380px;
+  height: 190px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(46, 231, 255, 0.45);
+  box-shadow: 0 0 20px rgba(46, 231, 255, 0.18);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-mapa:hover {
+  border-color: #a3ff12;
+  box-shadow: 0 0 24px rgba(163, 255, 18, 0.3);
+}
+
+.footer-mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(90%) hue-rotate(180deg) contrast(95%);
+}
+
+.footer-mapa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #1f1f1f;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666666;
 }
