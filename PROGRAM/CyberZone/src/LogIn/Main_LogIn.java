@@ -1,10 +1,13 @@
 package LogIn;
 
 import java.io.*;
+
 import java.nio.file.*;
 import java.util.*;
 
 import Metodoak.LoggerUtil;
+import Metodoak.LimpiarConsola;
+
 import UsersInterface.AdminUserCMD;
 import UsersInterface.NormalUserCMD;
 
@@ -15,6 +18,7 @@ public class Main_LogIn {
     private static final String ADMIN_USER = "NotchAdmin";
     private static final String ADMIN_PASS = "AWSD";
     private static final String ADMIN_CODE = "AWSD";
+    
     
     private static String obtenerRutaDatos() {
         try {
@@ -27,20 +31,38 @@ public class Main_LogIn {
 
 
     public static void main(String[] args) {
+    	
+		final String CYBERPUNK_2077 = "\u001B[38;2;246;223;47m";
+		final String RESET    = "\u001B[0m";
+		final String CYAN     = "\u001B[36m";
+		final String MAGENTA  = "\u001B[35m";
+		final String VERDE    = "\u001B[32m";
+		final String AMARILLO = "\u001B[33m";
+		final String ROJO     = "\u001B[31m";
+		final String NEGRITA  = "\u001B[1m";
+		
         Scanner sc = new Scanner(System.in);
         asegurarArchivoDatos();
 
         int opcion = -1;
         while (opcion != 0) {
-            System.out.println("=========================================");
-            System.out.println("                CyberZone                ");
-            System.out.println("=========================================");
-            System.out.println("1. Saioa Hasi");
-            System.out.println("2. Kontu berri bat sortu");
-            System.out.println("0. Itxi");
-            System.out.print("Zure Aukera: ");
+        	int ancho = 46;
+            String bordeDoble = "═".repeat(ancho);
+            String bordeSimple = "─".repeat(ancho);
+
+            System.out.println();
+            System.out.println(CYAN + "╔" + bordeDoble + "╗" + RESET);
+            System.out.printf(CYAN + "║" + CYBERPUNK_2077 + NEGRITA + "%-" + ancho + "s" + RESET + CYAN + "║%n" + RESET, "  // CYBERZONE :: TERMINAL");
+            System.out.println(CYAN + "╠" + bordeDoble + "╣" + RESET);
+            System.out.printf(CYAN + "║" + RESET + MAGENTA + "  » " + RESET + VERDE + "[1]" + RESET + "  %-" + (ancho - 9) + "s" + CYAN + "║%n" + RESET, "Saioa Hasi");
+            System.out.printf(CYAN + "║" + RESET + MAGENTA + "  » " + RESET + AMARILLO + "[2]" + RESET + "  %-" + (ancho - 9) + "s" + CYAN + "║%n" + RESET, "Kontu berri bat sortu");
+            System.out.println(CYAN + "╠" + bordeSimple + "╣" + RESET);
+            System.out.printf(CYAN + "║" + RESET + MAGENTA + "  » " + RESET + ROJO + "[0]" + RESET + "  %-" + (ancho - 9) + "s" + CYAN + "║%n" + RESET, "Itxi");
+            System.out.println(CYAN + "╚" + bordeDoble + "╝" + RESET);
+            System.out.print(MAGENTA + "  » " + RESET + NEGRITA + "Zure Aukera: " + RESET);
 
             String entrada = sc.nextLine().trim();
+            LimpiarConsola.limpiarConsola();
             switch (entrada) {
                 case "1":
                     iniciarSesion(sc);
@@ -66,6 +88,7 @@ public class Main_LogIn {
 
         System.out.print("Pasahitza: ");
         String passIngresada = sc.nextLine().trim();
+        LimpiarConsola.limpiarConsola();
 
         if (usuarioIngresado.isEmpty() || passIngresada.isEmpty()) {
             System.out.println("[!] Erabiltzaile-izena eta pasahitza ezin dira hutsik egon.");
@@ -179,15 +202,37 @@ public class Main_LogIn {
 
     private static void asegurarArchivoDatos() {
         File archivoExterno = new File(ARCHIVO_DATOS);
-        if (!archivoExterno.exists()) {
-            try (InputStream in = Main_LogIn.class.getResourceAsStream("/datos_base.dat")) {
-                if (in != null) {
-                    Files.copy(in, archivoExterno.toPath());
-                } else {
-                    archivoExterno.createNewFile();
+
+        if (!archivoExterno.exists() || archivoExterno.length() == 0) {
+            InputStream in = Main_LogIn.class.getResourceAsStream("/LogIn/datos_base.dat");
+            if (in == null) {
+                in = Main_LogIn.class.getResourceAsStream("/datos_base.dat");
+            }
+            if (in == null) {
+                in = Main_LogIn.class.getClassLoader().getResourceAsStream("datos_base.dat");
+            }
+
+            if (in != null) {
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+                     BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(archivoExterno), java.nio.charset.StandardCharsets.UTF_8))) {
+
+                    String linea;
+                    while ((linea = br.readLine()) != null) {
+                        if (!linea.trim().isEmpty()) {
+                            bw.write(linea);
+                            bw.newLine();
+                        }
+                    }
+                } catch (IOException e) {
+                    System.out.println("[!] 1336 The necessary file could not be created / El archivo necesario no se a podido crear " + ARCHIVO_DATOS);
                 }
-            } catch (IOException e) {
-                System.out.println("[!] 1336 The necessary file could not be created / El archivo necesario no se a podido crear " + ARCHIVO_DATOS);
+            } else {
+                System.out.println("[!] Aviso: 'datos_base.dat' ez da JAR barruan aurkitu. 'datos.dat' huts bat sortuko da.");
+                try {
+                    archivoExterno.createNewFile();
+                } catch (IOException e) {
+                    System.out.println("[!] 1336 The necessary file could not be created / El archivo necesario no se a podido crear " + ARCHIVO_DATOS);
+                }
             }
         }
     }
