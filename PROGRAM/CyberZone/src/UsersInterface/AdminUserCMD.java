@@ -46,6 +46,7 @@ public class AdminUserCMD {
             	MENUAK.menu1();
                 break;
             case "2":
+            	MENUAK.menu2();
                 break;
             case "3":
             	LoggerUtil.mostrarLog();
