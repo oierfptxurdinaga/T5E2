@@ -72,8 +72,8 @@ while (opcion !=0) {
 	System.out.println("=========================================");
 	System.out.println("PRODUKTO MOTA");
     System.out.println("=========================================");
-    System.out.println("1. Videojokoa");
-    System.out.println("2. Contzola");
+    System.out.println("1. Bideojokoa");
+    System.out.println("2. Kontzola");
     System.out.println("3. Osagarriak");
     System.out.println("0. Atzera");
     System.out.print("Zure Aukera: ");*/
