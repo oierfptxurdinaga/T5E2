@@ -1,5 +1,7 @@
 package Produktuak;
 
+import java.util.ArrayList;
+
 public class Osagaiak extends Produktuak {
 	private String mota;
 	private String modeloa;
@@ -13,6 +15,24 @@ public class Osagaiak extends Produktuak {
 		this.prezioa=inprezioa;
 	}
 
+
+	public static ArrayList<Osagaiak> osagaikaSortu() {
+		ArrayList<Osagaiak> osagaika = new ArrayList<>();
+
+		osagaika.add(new Osagaiak(9,"Funko POP",10,"POP", "FUNKO-01",30.00
+		));
+
+		osagaika.add(new Osagaiak(10,"VR Betaurrekoak",10,"VR","PSVR2",400.00
+		));
+
+		osagaika.add(new Osagaiak(11,"BOLANTEA",10,"3600","G29",260.00
+		));
+
+		osagaika.add(new Osagaiak(12,"ENTZUNGAILUAK",10,"PRO GAMER","LAP-X1",60.00
+		));
+
+		return osagaika;
+	}
 
 	public String getMota() {
 		return mota;
