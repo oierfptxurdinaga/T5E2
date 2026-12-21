@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js"></script>
+    <title>CyberZone</title>
+</head>
+<body>
+    <header class="header">
+    <a href="index.html" class="logo">Cyber<span>Zone</span></a>
+    <form class="search-bar">
+        <input type="text" placeholder="Bilatu..." aria-label="Bilatu">
+    </form>
+        <div class="user-actions">
+        <p class="points-badge">Puntuak: <span id="puntos">0</span></p>
+        <a href="saioa.html" class="login-btn">Hasi saioa</a>
+    </div>
+</header>
+    <main>
+        <div class="info-btn">
+         <a href="index.html">Denda</a>
+         <a href="langile.html">Lantegi Solidarioa</a>
+         <a href="kontua.html">Nire kontua</a>
+         <a href="enpresa.html">Enpresa</a>
+        </div>
+
+        <div class="tarjeta-compra">
+            <h3>Fisikoa</h3>
+            
+            <h3>Digitala</h3>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="footer-info">
+                <a href="index.html" class="logo">Cyber<span>Zone</span></a>
+                <p class="footer-eslogan">Zure bideojoko eta teknologia denda.</p>
+                
+                <div class="footer-datos">
+                    <p><span>Gmail:</span> <a href="mailto:info@cyberzone.eus">info@cyberzone.eus</a></p>
+                    <p><span>Kontaktua:</span> 91 333 5 333 / 91 554 87 70</p>
+                    <p><span>Non gaude instalatuta:</span> Langaran Kalea, 1 📍</p>
+                </div>
+            </div>
+
+            <div class="footer-mapa">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Langaran%20Kalea%201%2C%20Bilbao&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="CyberZone kokapena">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CyberZone. Eskubide guztiak erreserbatuta.</p>
+        </div>
+    </footer>
+    <audio id="musica" src="sonidos/Wii Music - Gaming Background Music (HD) - Gaming Sound FX.mp3" autoplay loop></audio>
+
+    // Creado por Aimar Ruiz
+    <script>
+        const musica = document.getElementById('musica');
+        const temaJuego = new Audio();
+        temaJuego.volume = 0.5;
+        let reanudarFondo = false;
+
+        document.addEventListener('click', () => {
+            if (musica.paused && temaJuego.paused) {
+                musica.play();
+            }
+        });
+
+        document.querySelectorAll('.Tarjeta').forEach(tarjeta => {
+            tarjeta.addEventListener('mouseenter', () => {
+                const rutaAudio = tarjeta.dataset.audio;
+                if (!rutaAudio) return;
+
+                if (!musica.paused) {
+                    musica.pause();
+                    reanudarFondo = true;
+                }
+
+                temaJuego.src = rutaAudio;
+                temaJuego.currentTime = 0;
+                temaJuego.play().catch(() => {});
+            });
+
+            tarjeta.addEventListener('mouseleave', () => {
+                temaJuego.pause();
+                temaJuego.currentTime = 0;
+
+                if (reanudarFondo) {
+                    musica.play().catch(() => {});
+                    reanudarFondo = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
