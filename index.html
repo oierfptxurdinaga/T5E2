@@ -4,17 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
+    <script src="index.js"></script>
     <title>CyberZone</title>
 </head>
 <body>
     <header class="header">
-    <a href="#" class="logo">Cyber<span>Zone</span></a>
+    <a href="index.html" class="logo">Cyber<span>Zone</span></a>
     <form class="search-bar">
         <input type="text" placeholder="Bilatu..." aria-label="Bilatu">
     </form>
         <div class="user-actions">
-        <span class="points-badge">0 pts</span>
-        <a href="#" class="login-btn">Hasi saioa</a>
+        <p class="points-badge">Puntuak: <span id="puntos">0</span></p>
+        <a href="saioa.html" class="login-btn">Hasi saioa</a>
     </div>
 </header>
     <main>
@@ -213,11 +214,40 @@
             </div>
 
         </div>
+
+        <!-- Panel modal de producto -->
+<div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Itxi">&times;</button>
+
+        <div class="modal-img-wrap">
+            <img id="modal-img" src="" alt="">
+        </div>
+
+        <div class="modal-info">
+            <span id="modal-etiqueta" class="Etiqueta"></span>
+            <h2 id="modal-titulo" class="modal-titulo"></h2>
+            <p id="modal-descripcion" class="modal-descripcion"></p>
+            <div id="modal-pegi"></div>
+
+            <div id="modal-formato-grupo" class="modal-formato-grupo">
+                <span class="modal-label">Aukeratu formatua:</span>
+                <div class="formato-opciones">
+                    <button type="button" class="formato-btn activo" data-formato="Fisikoa">Fisikoa</button>
+                    <button type="button" class="formato-btn" data-formato="Digitala">Digitala</button>
+                </div>
+            </div>
+
+            <p id="modal-precio" class="modal-precio"></p>
+            <button type="button" id="modal-confirmar" class="btn-modal-confirmar">Erosketa baieztatu</button>
+        </div>
+    </div>
+</div>
     </main>
     <footer class="footer">
         <div class="footer-contenido">
             <div class="footer-info">
-                <a href="#" class="logo">Cyber<span>Zone</span></a>
+                <a href="index.html" class="logo">Cyber<span>Zone</span></a>
                 <p class="footer-eslogan">Zure bideojoko eta teknologia denda.</p>
                 
                 <div class="footer-datos">
@@ -243,6 +273,7 @@
     </footer>
     <audio id="musica" src="sonidos/Wii Music - Gaming Background Music (HD) - Gaming Sound FX.mp3" autoplay loop></audio>
 
+    // Creado por Aimar Ruiz
     <script>
         const musica = document.getElementById('musica');
         const temaJuego = new Audio();
@@ -260,7 +291,6 @@
                 const rutaAudio = tarjeta.dataset.audio;
                 if (!rutaAudio) return;
 
-                // Pausa la música de fondo para que no suenen dos canciones a la vez
                 if (!musica.paused) {
                     musica.pause();
                     reanudarFondo = true;

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>CyberZone</title>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Cyber<span>Zone</span></a>
+        <form class="search-bar">
+            <input type="text" placeholder="Bilatu..." aria-label="Bilatu">
+        </form>
+        <div class="user-actions">
+            <p class="points-badge">Puntuak: <span id="Puntos">0</span></p>
+            <a href="saioa.html" class="login-btn">Hasi saioa</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="info-btn">
+            <a href="index.html">Denda</a>
+            <a href="langile.html">Lantegi Solidarioa</a>
+            <a href="kontua.html">Nire kontua</a>
+            <a href="enpresa.html">Enpresa</a>
+        </div>
+
+        <section class="saioa-contenedor">
+            <div class="saioa-card">
+                <div class="saioa-header">
+                    <h1 class="saioa-titulo">Sortu <span>kontua</span></h1>
+                    <p class="saioa-subtitulo">Sartu zure datuak puntuak irabazteko eta deskontuak lortzeko.</p>
+                </div>
+
+                <form id="saioa-form" class="saioa-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="izena">Izena<span class="obligatorio">*</span></label>
+                            <input type="text" id="izena" name="izena" placeholder="Zure izena" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="abizena">Abizena<span class="obligatorio">*</span></label>
+                            <input type="text" id="abizena" name="abizena" placeholder="Zure abizena" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Posta elektronikoa<span class="obligatorio">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="adibidea@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pasahitza">Pasahitza<span class="obligatorio">*</span></label>
+                        <input type="password" id="pasahitza" name="pasahitza" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pasahitza-errepikatu">Errepikatu pasahitza<span class="obligatorio">*</span></label>
+                        <input type="password" id="pasahitza-errepikatu" name="pasahitza_errepikatu" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-saioa">Sortu kontua</button>
+                </form>
+
+                <p class="saioa-nota">
+                    Baduzu kontua? <a href="kontua.html">Joan nire kontura</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="footer-info">
+                <a href="index.html" class="logo">Cyber<span>Zone</span></a>
+                <p class="footer-eslogan">Zure bideojoko eta teknologia denda.</p>
+
+                <div class="footer-datos">
+                    <p><span>Gmail:</span> <a href="mailto:info@cyberzone.eus">info@cyberzone.eus</a></p>
+                    <p><span>Kontaktua:</span> 91 333 5 333 / 91 554 87 70</p>
+                    <p><span>Non gaude instalatuta:</span> Langaran Kalea, 1 📍</p>
+                </div>
+            </div>
+
+            <div class="footer-mapa">
+                <iframe
+                    src="https://maps.google.com/maps?q=Langaran%20Kalea%201%2C%20Bilbao&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="CyberZone kokapena">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CyberZone. Eskubide guztiak erreserbatuta.</p>
+        </div>
+    </footer>
+
+    <audio id="musica" src="sonidos/Wii Music - Gaming Background Music (HD) - Gaming Sound FX.mp3" autoplay loop></audio>
+
+    // Creado por Aimar Ruiz
+    <script>
+        const musica = document.getElementById('musica');
+        const temaJuego = new Audio();
+        temaJuego.volume = 0.5;
+        let reanudarFondo = false;
+
+        document.addEventListener('click', () => {
+            if (musica.paused && temaJuego.paused) {
+                musica.play();
+            }
+        });
+
+        document.querySelectorAll('.Tarjeta').forEach(tarjeta => {
+            tarjeta.addEventListener('mouseenter', () => {
+                const rutaAudio = tarjeta.dataset.audio;
+                if (!rutaAudio) return;
+
+                if (!musica.paused) {
+                    musica.pause();
+                    reanudarFondo = true;
+                }
+
+                temaJuego.src = rutaAudio;
+                temaJuego.currentTime = 0;
+                temaJuego.play().catch(() => {});
+            });
+
+            tarjeta.addEventListener('mouseleave', () => {
+                temaJuego.pause();
+                temaJuego.currentTime = 0;
+
+                if (reanudarFondo) {
+                    musica.play().catch(() => {});
+                    reanudarFondo = false;
+                }
+            });
+        });
+    </script>
+    <script src="index.js"></script>
+</body>
+</html>
